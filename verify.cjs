@@ -73,7 +73,7 @@ async function playDish(p, R, how) {
 
   console.log('Startskärmen');
   ok((await p.textContent('h1')).includes('Kotten lagar mat'), 'rubrik');
-  ok(/Version 1 · uppdaterad 2026-12-12/.test(await p.textContent('#version')), 'versionsraden');
+  ok(/Version 2 · uppdaterad 2026-12-13/.test(await p.textContent('#version')), 'versionsraden');
   ok((await p.$$('.niva')).length === 4, 'fyra nivåer');
 
   console.log('Nivå 1: dra, med fel med flit');

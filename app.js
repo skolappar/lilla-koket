@@ -7,6 +7,11 @@ const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) {
 const pic = (thingOrPlace) => `bilder/${thingOrPlace.img}.svg`;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// ---- every picture loaded at the start, so a result never shows up a moment late ----
+const preloaded = [];
+for (const x of [...PLACES, ...Object.values(THINGS)]) { const i = new Image(); i.src = pic(x); preloaded.push(i); }
+for (const m of ['hej', 'vantar', 'granskar', 'godkand', 'gillar', 'jublar', 'forsok', 'sover']) { const i = new Image(); i.src = `kotten/${m}.svg`; preloaded.push(i); }
+
 // ---- kept on this device only ----
 const KEY = 'kotten-lagar-mat';
 const store = {
